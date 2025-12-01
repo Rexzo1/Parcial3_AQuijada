@@ -1,0 +1,429 @@
+/* Parcial 3 - Desarrollo de Software V - UTP */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+.header {
+    background: #2563eb;
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-left {
+    font-size: 1.2rem;
+}
+
+.header-left h1 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.header-left p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.page-title h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-title p {
+    color: #666;
+}
+
+/* Tabs */
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.tab-button {
+    padding: 0.8rem;
+    background: #ddd;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.tab-button:hover {
+    background: #bbb;
+}
+
+.tab-button.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Card */
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.card-header h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-description {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+/* Instructions */
+.instructions {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #eee;
+}
+
+.instructions h4 {
+    color: #666;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+/* Input Fields */
+.input-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-group.two-cols {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.input-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-end;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-field label {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.input-field input {
+    padding: 0.7rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.7rem 1.5rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.btn-primary {
+    background: #2563eb;
+}
+
+/* Error Message */
+.error-message {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-top: 1rem;
+    border: 1px solid #fca5a5;
+}
+
+/* Results */
+.results {
+    margin-top: 1.5rem;
+}
+
+/* Info Box */
+.info-box {
+    background: #dbeafe;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    border-left: 4px solid #2563eb;
+}
+
+/* Table */
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.results-table th,
+.results-table td {
+    padding: 0.8rem;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+.results-table th {
+    background: #f0f0f0;
+    font-weight: bold;
+}
+
+.results-table .grade {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.results-table .score {
+    font-family: monospace;
+}
+
+/* Badge */
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badge-success {
+    background: #16a34a;
+    color: white;
+}
+
+.badge-danger {
+    background: #dc2626;
+    color: white;
+}
+
+.badge-secondary {
+    background: #f0f0f0;
+    color: #333;
+    font-family: monospace;
+}
+
+/* Matrix */
+.matrix-container {
+    display: inline-grid;
+    gap: 0.2rem;
+    padding: 1rem;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+}
+
+.matrix-cell {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+.matrix-cell.corner {
+    background: #2563eb;
+    color: white;
+}
+
+.matrix-cell.zero {
+    background: white;
+    color: #999;
+    border: 1px solid #ddd;
+}
+
+/* Cards Row */
+.cards-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 1rem;
+}
+
+.info-card h4 {
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.sum-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2563eb;
+    font-family: monospace;
+}
+
+/* Result Card */
+.result-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 1.2rem;
+}
+
+.result-card h4 {
+    margin-bottom: 0.5rem;
+}
+
+.result-card h4 .number {
+    font-family: monospace;
+}
+
+.result-card .digits {
+    color: #666;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.result-card .status {
+    font-weight: bold;
+}
+
+.result-card .status.success {
+    color: #16a34a;
+}
+
+.result-card .status.error {
+    color: #dc2626;
+}
+
+/* Footer */
+.footer {
+    background: white;
+    border-top: 1px solid #ddd;
+    padding: 1.5rem;
+    text-align: center;
+    color: #666;
+    margin-top: 2rem;
+}
+
+.footer .quote {
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.footer p {
+    font-size: 0.9rem;
+}
+
+.footer .author {
+    color: #333;
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .input-group {
+        grid-template-columns: 1fr;
+    }
+
+    .input-group.two-cols {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-row {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        grid-template-columns: 1fr;
+    }
+
+    .tab-button {
+        text-align: left;
+    }
+
+    .matrix-cell {
+        width: 40px;
+        height: 40px;
+        font-size: 0.8rem;
+    }
+}

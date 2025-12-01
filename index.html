@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solución al Parcial 3 de Desarrollo de Software V - Universidad Tecnológica de Panamá">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="header-text">
+                    <h1>Página de Inicio</h1>
+                    <p>Selecciona uno de los problemas desde el menú de navegación</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-title">
+            <h2>problemas</h2>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('problema1')">
+                 Problema 1
+            </button>
+            <button class="tab-button" onclick="openTab('problema2')">
+                 Problema 2
+            </button>
+            <button class="tab-button" onclick="openTab('problema3')">
+                 Problema 3
+            </button>
+        </div>
+
+        <!-- Problema 1: Calculadora de Notas -->
+        <div id="problema1" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Calculadora de Nota Mínima en Examen Final</h3>
+                    <p class="card-description">
+                        Calcula la nota mínima necesaria en el examen final para obtener A, B, C, D o F 
+                        basado en los 3 parciales (60%) y examen final (40%).
+                    </p>
+                </div>
+                <div class="card-content">
+                    <div class="instructions">
+                        <h4>Instrucciones</h4>
+                        <p>
+                            La calificación final consta de <strong>3 parciales (60%)</strong> y un 
+                            <strong>examen final (40%)</strong>. Ingrese las notas de sus parciales 
+                            para calcular la nota mínima necesaria en el examen final para obtener cada letra.
+                        </p>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-field">
+                            <label for="parcial1">Parcial 1</label>
+                            <input type="number" id="parcial1" min="0" max="100" step="0.01" placeholder="0 - 100">
+                        </div>
+                        <div class="input-field">
+                            <label for="parcial2">Parcial 2</label>
+                            <input type="number" id="parcial2" min="0" max="100" step="0.01" placeholder="0 - 100">
+                        </div>
+                        <div class="input-field">
+                            <label for="parcial3">Parcial 3</label>
+                            <input type="number" id="parcial3" min="0" max="100" step="0.01" placeholder="0 - 100">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="calcularNotas()">
+                        Calcular
+                    </button>
+
+                    <div id="error1" class="error-message" style="display: none;"></div>
+
+                    <div id="resultados1" class="results" style="display: none;">
+                        <div id="promedioInfo" class="info-box"></div>
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Letra</th>
+                                    <th>Rango Requerido</th>
+                                    <th>Nota Mínima en Final</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaResultados"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problema 2: Generador de Matriz -->
+        <div id="problema2" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Generador de Matriz Cuadrada N×N</h3>
+                    <p class="card-description">
+                        Genera una matriz cuadrada con valores aleatorios [1,100] en las esquinas 
+                        y ceros en las demás posiciones. Calcula la suma de las esquinas.
+                    </p>
+                </div>
+                <div class="card-content">
+                    <div class="instructions">
+                        <h4>Instrucciones</h4>
+                        <p>
+                            Genere una matriz cuadrada <strong>N×N</strong> donde las <strong>4 esquinas</strong> 
+                            tienen valores aleatorios entre 1 y 100, y los demás valores son cero. 
+                            La suma de las esquinas se calcula automáticamente.
+                        </p>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="valorN">Valor de N (2-10)</label>
+                            <input type="number" id="valorN" min="2" max="10" placeholder="Ej: 4">
+                        </div>
+                        <button class="btn btn-primary" onclick="generarMatriz()">
+                            Generar Matriz
+                        </button>
+                    </div>
+
+                    <div id="error2" class="error-message" style="display: none;"></div>
+
+                    <div id="resultados2" class="results" style="display: none;">
+                        <div id="matrizContainer" class="matrix-container"></div>
+                        <div class="cards-row">
+                            <div class="info-card">
+                                <h4>Valores en las esquinas</h4>
+                                <div id="valoresEsquinas" class="badges"></div>
+                            </div>
+                            <div class="info-card">
+                                <h4>Suma de las esquinas</h4>
+                                <div id="sumaEsquinas" class="sum-value"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="problema3" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Validador de Cifras Pares e Impares</h3>
+                    <p class="card-description">
+                        Verifica si el primer número tiene solo cifras pares y si el segundo 
+                        número tiene solo cifras impares.
+                    </p>
+                </div>
+                <div class="card-content">
+                    <div class="instructions">
+                        <h4>Instrucciones</h4>
+                        <p>
+                            Ingrese dos números enteros. El programa verificará si el <strong>primer número</strong> 
+                            está formado únicamente por cifras pares (0, 2, 4, 6, 8) y si el <strong>segundo número</strong> 
+                            está compuesto exclusivamente por cifras impares (1, 3, 5, 7, 9).
+                        </p>
+                    </div>
+
+                    <div class="input-group two-cols">
+                        <div class="input-field">
+                            <label for="numero1">Primer Número (cifras pares)</label>
+                            <input type="number" id="numero1" placeholder="Ej: 2468">
+                        </div>
+                        <div class="input-field">
+                            <label for="numero2">Segundo Número (cifras impares)</label>
+                            <input type="number" id="numero2" placeholder="Ej: 1357">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="validarNumeros()">
+                        Validar
+                    </button>
+
+                    <div id="error3" class="error-message" style="display: none;"></div>
+
+                    <div id="resultados3" class="results" style="display: none;">
+                        <div class="cards-row">
+                            <div id="resultado1" class="result-card"></div>
+                            <div id="resultado2" class="result-card"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
